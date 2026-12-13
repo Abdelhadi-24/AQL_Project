@@ -34,6 +34,7 @@ AQL_Project/
 │   ├── enregistrements-d-avancement/  # weekly progress reports
 │   ├── resultats-de-verification/     # verification of the Plan de projet
 │   └── enregistrement-de-reception/   # signed acceptance record (closure)
+│	└── Older_versions                 # older versions of docs
 │
 ├── Mise-en-oeuvre/                 # SI process: documents (Tableau 21 of the guide)
 │   ├── specification-des-exigences/

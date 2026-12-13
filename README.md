@@ -25,18 +25,18 @@ AQL_Project/
 ├── Client/
 │   └── enonce-des-travaux/            # Énoncé des travaux v2.0 + cooking curves (input from FFE)
 │
-├── Gestion-de-projet/              # PM process (Tableau 10 of the guide)
-│   ├── plan-de-projet/				# includes Directives de livraison + Stratégie de contrôle des versions
-│   ├── specification-des-exigences/                
+├── Gestion-de-projet/                 # PM process (Tableau 10 of the guide)
+│   ├── older_versions/                # previous versions of project management documents
+│   ├── plan-de-projet/                # includes Directives de livraison + Stratégie de contrôle des versions
+│   ├── specification-des-exigences/
 │   ├── demandes-de-changement/
 │   ├── enregistrements-de-reunion/    # team and client meetings
 │   ├── registre-des-corrections/
 │   ├── enregistrements-d-avancement/  # weekly progress reports
 │   ├── resultats-de-verification/     # verification of the Plan de projet
 │   └── enregistrement-de-reception/   # signed acceptance record (closure)
-│	└── Older_versions                 # older versions of docs
 │
-├── Mise-en-oeuvre/                 # SI process: documents (Tableau 21 of the guide)
+├── Mise-en-oeuvre/                    # SI process: documents (Tableau 21 of the guide)
 │   ├── specification-des-exigences/
 │   ├── conception-du-logiciel/
 │   ├── enregistrement-de-tracabilite/

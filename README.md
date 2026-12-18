@@ -14,7 +14,7 @@ The project follows the **ISO/CEI TR 29110-5-1-2** guide (Basic profile for Very
 | Analyste (AN) | Meberbeche Sarah |
 | Concepteur (DES) | Bouzourine Achraf Rayan |
 | Programmeur (PR) | Issad Abdelmalek |
-| Équipe de travail (WT) | Reguieg Selma |
+| Programmeur (PR) | Reguieg Selma |
 
 ## Repository structure
 
@@ -26,9 +26,8 @@ AQL_Project/
 │   └── enonce-des-travaux/            # Énoncé des travaux v2.0 + cooking curves (input from FFE)
 │
 ├── Gestion-de-projet/                 # PM process (Tableau 10 of the guide)
-│   ├── older_versions/                # previous versions of project management documents
+│   ├── versions-antérieures/          # previous versions of project management documents
 │   ├── plan-de-projet/                # includes Directives de livraison + Stratégie de contrôle des versions
-│   ├── specification-des-exigences/
 │   ├── demandes-de-changement/
 │   ├── enregistrements-de-reunion/    # team and client meetings
 │   ├── registre-des-corrections/
@@ -37,6 +36,7 @@ AQL_Project/
 │   └── enregistrement-de-reception/   # signed acceptance record (closure)
 │
 ├── Mise-en-oeuvre/                    # SI process: documents (Tableau 21 of the guide)
+│   ├── versions-antérieures/          # previous versions of SI documents
 │   ├── specification-des-exigences/
 │   ├── conception-du-logiciel/
 │   ├── enregistrement-de-tracabilite/

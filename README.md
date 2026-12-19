@@ -9,7 +9,7 @@ The project follows the **ISO/CEI TR 29110-5-1-2** guide (Basic profile for Very
 
 | Role | Member |
 |---|---|
-| Gestionnaire de projet (PM) | Zidane Anaïs Melissa |
+| Gestionnaire de projet (PM) | Zidane Anaïs Melyssa |
 | Chef technique (TL) | Kaddour Abdelhadi Said |
 | Analyste (AN) | Meberbeche Sarah |
 | Concepteur (DES) | Bouzourine Achraf Rayan |

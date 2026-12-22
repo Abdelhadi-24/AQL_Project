@@ -25,22 +25,27 @@ AQL_Project/
 ├── Client/
 │   └── enonce-des-travaux/            # Énoncé des travaux v2.0 + cooking curves (input from FFE)
 │
-├── Gestion-de-projet/                 # PM process (Tableau 10 of the guide)
-│   ├── versions-antérieures/          # previous versions of project management documents
+├── Gestion-de-projet/                 # PM process
 │   ├── plan-de-projet/                # includes Directives de livraison + Stratégie de contrôle des versions
+│ 	│	├── versions-antérieures/	   # versions antérieures plan projet
 │   ├── demandes-de-changement/
+│ 	│	├── versions-antérieures/	   # versions antérieures demande de changement
 │   ├── enregistrements-de-reunion/    # team and client meetings
 │   ├── registre-des-corrections/
-│   ├── enregistrements-d-avancement/  # weekly progress reports
-│   ├── resultats-de-verification/     # verification of the Plan de projet
+│   ├── enregistrements-d-avancement/  # rapport d'avancement
+│ 	│	├── versions-antérieures/	   # versions antérieures rapport d'avancement
+│   ├── resultats-de-verification/     # verification
 │   └── enregistrement-de-reception/   # signed acceptance record (closure)
 │
-├── Mise-en-oeuvre/                    # SI process: documents (Tableau 21 of the guide)
-│   ├── versions-antérieures/          # previous versions of SI documents
+├── Mise-en-oeuvre/                    # SI process
 │   ├── specification-des-exigences/
+│ 	│	├── versions-antérieures/	   # versions antérieures analyse des exigences
 │   ├── conception-du-logiciel/
+│ 	│	├── versions-antérieures/	   # versions antérieures conception
 │   ├── enregistrement-de-tracabilite/
-│   ├── cas-et-procedures-de-test/     # test cases as documents
+│ 	│	├── versions-antérieures/	   # versions antérieures matrice tracabilite
+│   ├── cas-et-procedures-de-test/     # test cases
+│ 	│	├── versions-antérieures/	   # versions antérieures cas et procedures de test
 │   ├── rapport-de-test/
 │   ├── documentation-utilisateur/
 │   ├── guide-d-operation/

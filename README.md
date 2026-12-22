@@ -28,6 +28,7 @@ AQL_Project/
 ├── Gestion-de-projet/                 # PM process
 │   ├── plan-de-projet/                # Includes Directives de livraison + Stratégie de contrôle des versions
 │   │   └── versions-anterieures/      # Previous versions of the project plan
+│   │   └── revues-plan/
 │   ├── demandes-de-changement/
 │   │   └── versions-anterieures/      # Previous versions of change requests
 │   ├── enregistrements-de-reunion/    # Team and client meetings
@@ -40,6 +41,7 @@ AQL_Project/
 ├── Mise-en-oeuvre/                    # SI process
 │   ├── specification-des-exigences/   # Requirements specification
 │   │   └── versions-anterieures/      # Previous versions of requirements analysis
+│   │   └── revues-specs/
 │   ├── conception-du-logiciel/        # Software design
 │   │   └── versions-anterieures/      # Previous versions of software design
 │   ├── enregistrement-de-tracabilite/ # Traceability matrix

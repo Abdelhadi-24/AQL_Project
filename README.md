@@ -27,25 +27,25 @@ AQL_Project/
 │
 ├── Gestion-de-projet/                 # PM process
 │   ├── plan-de-projet/                # includes Directives de livraison + Stratégie de contrôle des versions
-│ 	│	├── versions-antérieures/	   # versions antérieures plan projet
+│ 		├── versions-antérieures/	   # versions antérieures plan projet
 │   ├── demandes-de-changement/
-│ 	│	├── versions-antérieures/	   # versions antérieures demande de changement
+│ 		├── versions-antérieures/	   # versions antérieures demande de changement
 │   ├── enregistrements-de-reunion/    # team and client meetings
 │   ├── registre-des-corrections/
 │   ├── enregistrements-d-avancement/  # rapport d'avancement
-│ 	│	├── versions-antérieures/	   # versions antérieures rapport d'avancement
+│ 		├── versions-antérieures/	   # versions antérieures rapport d'avancement
 │   ├── resultats-de-verification/     # verification
 │   └── enregistrement-de-reception/   # signed acceptance record (closure)
 │
 ├── Mise-en-oeuvre/                    # SI process
 │   ├── specification-des-exigences/
-│ 	│	├── versions-antérieures/	   # versions antérieures analyse des exigences
+│ 		├── versions-antérieures/	   # versions antérieures analyse des exigences
 │   ├── conception-du-logiciel/
-│ 	│	├── versions-antérieures/	   # versions antérieures conception
+│ 		├── versions-antérieures/	   # versions antérieures conception
 │   ├── enregistrement-de-tracabilite/
-│ 	│	├── versions-antérieures/	   # versions antérieures matrice tracabilite
+│ 		├── versions-antérieures/	   # versions antérieures matrice tracabilite
 │   ├── cas-et-procedures-de-test/     # test cases
-│ 	│	├── versions-antérieures/	   # versions antérieures cas et procedures de test
+│ 		├── versions-antérieures/	   # versions antérieures cas et procedures de test
 │   ├── rapport-de-test/
 │   ├── documentation-utilisateur/
 │   ├── guide-d-operation/

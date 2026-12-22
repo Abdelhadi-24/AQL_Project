@@ -20,43 +20,44 @@ The project follows the **ISO/CEI TR 29110-5-1-2** guide (Basic profile for Very
 
 ```
 AQL_Project/
-├── README.md                          # project overview, team, how to navigate the repo, how to use GitHub
+├── README.md                          # Project overview, team, repository navigation, and GitHub usage
 │
 ├── Client/
 │   └── enonce-des-travaux/            # Énoncé des travaux v2.0 + cooking curves (input from FFE)
 │
 ├── Gestion-de-projet/                 # PM process
-│   ├── plan-de-projet/                # includes Directives de livraison + Stratégie de contrôle des versions
-│ 		├── versions-antérieures/	   # versions antérieures plan projet
+│   ├── plan-de-projet/                # Includes Directives de livraison + Stratégie de contrôle des versions
+│   │   └── versions-anterieures/      # Previous versions of the project plan
 │   ├── demandes-de-changement/
-│ 		├── versions-antérieures/	   # versions antérieures demande de changement
-│   ├── enregistrements-de-reunion/    # team and client meetings
-│   ├── registre-des-corrections/
-│   ├── enregistrements-d-avancement/  # rapport d'avancement
-│ 		├── versions-antérieures/	   # versions antérieures rapport d'avancement
-│   ├── resultats-de-verification/     # verification
-│   └── enregistrement-de-reception/   # signed acceptance record (closure)
+│   │   └── versions-anterieures/      # Previous versions of change requests
+│   ├── enregistrements-de-reunion/    # Team and client meetings
+│   ├── registre-des-corrections/      # Correction log
+│   ├── enregistrements-d-avancement/  # Progress reports
+│   │   └── versions-anterieures/      # Previous versions of progress reports
+│   ├── resultats-de-verification/     # Verification results
+│   └── enregistrement-de-reception/   # Signed acceptance record (closure)
 │
 ├── Mise-en-oeuvre/                    # SI process
-│   ├── specification-des-exigences/
-│ 		├── versions-antérieures/	   # versions antérieures analyse des exigences
-│   ├── conception-du-logiciel/
-│ 		├── versions-antérieures/	   # versions antérieures conception
-│   ├── enregistrement-de-tracabilite/
-│ 		├── versions-antérieures/	   # versions antérieures matrice tracabilite
-│   ├── cas-et-procedures-de-test/     # test cases
-│ 		├── versions-antérieures/	   # versions antérieures cas et procedures de test
-│   ├── rapport-de-test/
-│   ├── documentation-utilisateur/
-│   ├── guide-d-operation/
-│   ├── documentation-maintenance/
-│   ├── resultats-de-verification/     # SRS, design, test cases, docs reviews
-│   └── resultats-de-validation/       # client validation of the SRS
+│   ├── specification-des-exigences/   # Requirements specification
+│   │   └── versions-anterieures/      # Previous versions of requirements analysis
+│   ├── conception-du-logiciel/        # Software design
+│   │   └── versions-anterieures/      # Previous versions of software design
+│   ├── enregistrement-de-tracabilite/ # Traceability matrix
+│   │   └── versions-anterieures/      # Previous versions of the traceability matrix
+│   ├── cas-et-procedures-de-test/     # Test cases and procedures
+│   │   └── versions-anterieures/      # Previous versions of test cases and procedures
+│   ├── rapport-de-test/               # Test reports
+│   ├── documentation-utilisateur/     # User documentation
+│   ├── guide-d-operation/             # Operation guide
+│   ├── documentation-maintenance/     # Maintenance documentation
+│   ├── resultats-de-verification/     # SRS, design, test cases, and documentation reviews
+│   └── resultats-de-validation/       # Client validation of the SRS
 │
-├── Src/                               # Composants logiciels
+├── Src/                               # Software components
+│
 └── Tests/
-    ├── unitaires/
-    └── integration/                   # executable tests (the Logiciel's tests)
+    ├── unitaires/                     # Unit tests
+    └── integration/                   # Executable integration tests
 ```
 
 ### Where do I put my file?

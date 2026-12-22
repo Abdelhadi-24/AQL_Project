@@ -1,23 +1,21 @@
 // Le « cerveau » du cuiseur : machine à états, régulation, sécurité
 class Controleur {
-  // simulateur : le matériel ; nvm : mémoire non volatile { lire(), ecrire(bool) }
   constructor(simulateur, nvm, profils = PROFILS) {
     this.sim = simulateur;
     this.nvm = nvm;
     this.profils = profils;
     this.etat = 'attente';        // attente | trempage | cuisson | maintien au chaud | erreur
-    this.mode = null;             // rapide | normal | lent ; aucun mode tant que l'utilisateur n'en choisit pas (EF-02)
+    this.mode = null;             // rapide | normal | lent ;
     this.trempage = false;
     this.maintien = false;
     this.restant = 0;             // secondes restantes dans la phase courante
     this.cause = '';
-    this.consigne = null;         // température visée en ce moment (°C), null si pas de chauffage
+    this.consigne = null;         
     this.message = '';
     this.messageRestant = 0;
-    this.finId = 0;               // augmente à chaque fin de cuisson (signal sonore)
+    this.finId = 0;               
     this.sim.chauffage = false;
 
-    // Coupure de courant : si un cycle n'était pas terminé, on passe en erreur sans reprendre
     if (this.nvm.lire()) this._erreur('Coupure de courant');
   }
 
@@ -104,12 +102,10 @@ class Controleur {
       this.sim.chauffage = false; // trempage : pas de chauffage
     }
 
-    // Temps
     this.restant -= dt;
     if (this.restant <= 0) this._finPhase();
   }
 
-  // Ce que l'écran doit afficher
   lireEtat() {
     return {
       etat: this.etat,
@@ -125,9 +121,8 @@ class Controleur {
     };
   }
 
-  // ----- Interne -----
   _restantAffiche() {
-    if (this.etat === 'trempage') return this.restant + this.profils[this.mode].duree; // jusqu'à la fin de cuisson
+    if (this.etat === 'trempage') return this.restant + this.profils[this.mode].duree; 
     if (this.etat === 'cuisson' || this.etat === 'maintien au chaud') return this.restant;
     return null;
   }

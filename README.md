@@ -48,9 +48,11 @@ AQL_Project/
 │   │   └── versions-anterieures/      # Previous versions of the traceability matrix
 │   ├── cas-et-procedures-de-test/     # Test cases and procedures
 │   │   └── versions-anterieures/      # Previous versions of test cases and procedures
-│   ├── rapport-de-test/               # Test reports
+│   ├── rapport-de-test/               # Test report
 │   ├── documentation-utilisateur/     # User documentation
+│   │   └── versions-anterieures/	   # Previous versions of user doc
 │   ├── guide-d-operation/             # Operation guide
+│   │   └── versions-anterieures/	   # Previous versions of operation guide
 │   ├── documentation-maintenance/     # Maintenance documentation
 │   ├── resultats-de-verification/     # SRS, design, test cases, and documentation reviews
 │   └── resultats-de-validation/       # Client validation of the SRS

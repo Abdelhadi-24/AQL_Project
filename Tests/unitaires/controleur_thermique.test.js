@@ -1,8 +1,5 @@
 // Composant Thermique (controleur.js, régulation) : consigne, hystérésis, suivi des courbes.
 // Exigences : EF-06, ENF-01.4, ENF-02 ; fonctions F-08 à F-10.
-// Écart connu et accepté (compte rendu du 20-12-2026, question 1) : le critère de ± 5 °C de ENF-01.4 est tenu
-// pendant les montées et les paliers; pendant les descentes rapides des courbes normal et lent, le simulateur
-// (sans refroidissement actif) dépasse jusqu'à 7,3 °C, d'où le seuil de 8 °C du test des descentes.
 const { test, describe } = require('node:test');
 const { chargerLogiciel, cuiseurNeuf, avancerControleur, avancer, assert } = require('./_chargeur.js');
 const L = chargerLogiciel();
@@ -18,7 +15,7 @@ describe('Thermique : consigne', () => {
   test('en cuisson, la consigne suit la courbe du mode (normal : 58 °C à 5 min)', () => {
     const { c } = cuiseurNeuf(L, { mode: 'normal' });
     c.demarrer();
-    avancerControleur(c, 301);          // le 301e pas utilise le temps de cuisson écoulé de 300 s
+    avancerControleur(c, 301);          
     proche(c.consigne, 58);
   });
   test('au début de la cuisson, la consigne est la température de départ', () => {
@@ -35,7 +32,6 @@ describe('Thermique : consigne', () => {
 });
 
 describe('Thermique : régulation par hystérésis de 1 °C', () => {
-  // On amène le cuiseur au maintien au chaud (consigne fixe 72 °C), puis on impose la température.
   const auMaintien = () => {
     const o = cuiseurNeuf(L, { mode: 'rapide' });
     o.c.activerMaintien(true); o.c.demarrer(); avancerControleur(o.c, 852);

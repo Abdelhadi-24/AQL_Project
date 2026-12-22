@@ -164,7 +164,6 @@ document.querySelectorAll('.vues button').forEach(b => b.addEventListener('click
 let dernier = performance.now();
 setInterval(() => {
   const maintenant = performance.now();
-  // Rattrape les secondes écoulées lorsque l’onglet est en arrière-plan.
   let dt = Math.min(Math.max(0, (maintenant - dernier) / 1000) * vitesse, 86400);
   dernier = maintenant;
   while (dt > 1e-9) {

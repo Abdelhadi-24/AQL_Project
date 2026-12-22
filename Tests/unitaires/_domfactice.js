@@ -56,7 +56,6 @@ function creerIhm() {
   const el = id => document.getElementById(id);
   return {
     L, el, boutonsMode, boutonsScenario, systeme, horloge, intervalles, delais, oscillateurs, stockage,
-    // fait avancer l'horloge du navigateur et exécute la boucle principale (toutes les 100 ms)
     avancer(ms) { horloge.t += ms; intervalles[0].fn(); },
     frequences: () => oscillateurs.map(o => o.frequency.value),
     formes: () => oscillateurs.map(o => o.type)

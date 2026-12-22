@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e37">
+  <title>Cuiseur de riz | Road Runner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 15h22M8 15v3a8 8 0 0 0 8 8h0a8 8 0 0 0 8-8v-3M10 12c1-4 4-6 6-6s5 2 6 6M14 5h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Road Runner <small>Électroménager</small></span></div>
+      <div class="system"><span class="dot" id="systemDot"></span><span id="systemText">Système prêt</span></div>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro"><div><p class="eyebrow">Cuisine · Appareils connectés</p><h1>Cuiseur de riz</h1><p class="subtitle">Réglez votre cycle et suivez la cuisson en direct.</p></div>
+      <label class="speed-control" for="selVitesse"><span>Vitesse de simulation</span>
+        <select id="selVitesse"><option value="1">×1 · Temps réel</option><option value="10">×10</option><option value="60">×60</option><option value="600">×600</option></select>
+      </label>
+    </div>
+    <details class="panel simulation-tools">
+      <summary>Scénarios de simulation <span>Incidents et alimentation</span></summary>
+      <p>Déclenchez un incident pendant un cycle pour observer la réaction du cuiseur. Rétablissez les conditions normales, puis annulez l’erreur pour revenir à l’attente.</p>
+      <div class="scenario-buttons">
+        <button data-scenario="absente">Marmite retirée</button>
+        <button data-scenario="inclinee">Marmite mal placée</button>
+        <button data-scenario="defectueux">Capteur défectueux</button>
+        <button data-scenario="hors-plage">Capteur hors plage</button>
+        <button data-scenario="surchauffe">Surchauffe à 145 °C</button>
+        <button id="btnCoupure">Coupure de courant</button>
+        <button class="restore" id="btnRetablir">Rétablir les conditions normales</button>
+      </div>
+      <p class="scenario-status" id="scenarioStatus" role="status">Conditions normales</p>
+    </details>
+    <div class="dashboard">
+      <section class="panel stage-panel" aria-labelledby="stageTitle">
+        <div class="panel-head"><div><p class="eyebrow">Appareil</p><h2 id="stageTitle">Vue du cuiseur</h2></div><span class="live-pill" id="viewStatus"><i></i> Vue 3D</span></div>
+        <div class="zone-3d" id="scene3d">
+          <div class="stage-fallback" aria-label="Illustration du cuiseur de riz">
+            <svg viewBox="0 0 400 330" role="img" aria-label="Cuiseur de riz, vue de face">
+              <defs>
+                <linearGradient id="bodyMetal" x1="0" x2="1"><stop stop-color="#788980"/><stop offset=".16" stop-color="#e4e9df"/><stop offset=".42" stop-color="#f9faf1"/><stop offset=".72" stop-color="#c5d0c4"/><stop offset="1" stop-color="#667970"/></linearGradient>
+                <linearGradient id="lidMetal" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="#fafbf3"/><stop offset=".5" stop-color="#c7d2c7"/><stop offset="1" stop-color="#72857a"/></linearGradient>
+                <linearGradient id="baseMetal" x1="0" x2="1"><stop stop-color="#344940"/><stop offset=".5" stop-color="#52695c"/><stop offset="1" stop-color="#26382f"/></linearGradient>
+                <radialGradient id="groundShadow"><stop stop-color="#263b2d" stop-opacity=".38"/><stop offset="1" stop-color="#263b2d" stop-opacity="0"/></radialGradient>
+              </defs>
+              <ellipse cx="200" cy="290" rx="165" ry="24" fill="url(#groundShadow)"/>
+              <path d="M64 139 Q65 119 90 111 L310 111 Q335 119 336 139 L325 242 Q320 274 285 282 Q200 301 115 282 Q80 274 75 242Z" fill="url(#bodyMetal)" stroke="#71847a" stroke-width="2"/>
+              <path d="M76 237 Q200 269 324 237 L322 253 Q316 280 280 286 Q200 301 120 286 Q84 280 78 253Z" fill="url(#baseMetal)"/>
+              <ellipse cx="200" cy="137" rx="138" ry="39" fill="#344b3e"/>
+              <path d="M63 132 Q75 83 136 70 Q200 52 264 70 Q325 83 337 132 Q297 164 200 166 Q103 164 63 132Z" fill="url(#lidMetal)" stroke="#829388" stroke-width="2"/>
+              <path d="M153 71 Q157 48 173 45 L227 45 Q243 48 247 71 Q234 78 223 73 L218 59 L182 59 L177 73 Q166 78 153 71Z" fill="url(#baseMetal)" stroke="#53685b" stroke-width="2"/>
+              <path d="M88 136 Q200 176 312 136" fill="none" stroke="#f5f8ec" stroke-opacity=".65" stroke-width="2"/>
+              <rect x="139" y="180" width="122" height="66" rx="17" fill="url(#baseMetal)" stroke="#708178" stroke-width="2"/>
+              <rect x="151" y="188" width="98" height="38" rx="7" fill="#182f25"/>
+              <text x="200" y="203" text-anchor="middle" fill="#9ed5aa" font-family="system-ui" font-size="8" letter-spacing="1.5">ROAD RUNNER</text>
+              <text x="200" y="218" text-anchor="middle" fill="#b4e7bb" font-family="monospace" font-size="12">ATTENTE</text>
+              <circle cx="200" cy="236" r="3" fill="#d7b878"/>
+            </svg>
+            <span>Illustration du cuiseur</span>
+          </div>
+          <div class="temp-chip"><span>Température</span><strong id="thermo">25.0 °C</strong></div>
+        </div>
+        <div class="view-footer"><div class="vues" aria-label="Angle de vue">
+          <button data-vue="trois_quarts" class="actif">3/4</button>
+          <button data-vue="face">Face</button><button data-vue="dessus">Dessus</button><button data-vue="arriere">Arrière</button>
+          <button data-vue="auto" id="btnAuto" aria-label="Rotation automatique" aria-pressed="false">Auto</button>
+        </div><span class="hint">Glisser pour orienter</span></div>
+      </section>
+      <section class="panel control-panel" aria-labelledby="controlTitle">
+        <div class="panel-head"><div><p class="eyebrow">Commandes</p><h2 id="controlTitle">Cycle de cuisson</h2></div></div>
+        <div class="ecran" id="ecran">
+          <div class="screen-top"><span class="screen-label">État actuel</span><span class="lamp-label"><i class="lampe" id="lampeOp"></i><span id="operationText">Au repos</span></span></div>
+          <div class="etat" id="etat" role="status">ATTENTE</div>
+          <div class="screen-bottom"><span>Temps restant</span><strong id="temps">--:--:--</strong></div>
+          <div class="info" id="info"></div>
+          <div class="cycle-progress" id="cycleProgress" role="progressbar" aria-label="Progression du cycle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        </div>
+        <div class="field"><h3>Mode de cuisson</h3><div class="modes">
+          <button class="btn-mode" data-mode="rapide"><b>Rapide</b><small>14 min</small></button>
+          <button class="btn-mode" data-mode="normal"><b>Normal</b><small>21 min</small></button>
+          <button class="btn-mode" data-mode="lent"><b>Lent</b><small>19 min</small></button>
+        </div></div>
+        <div class="field"><h3>Options du cycle</h3><div class="options">
+          <label class="interrupteur" id="lblTrempage"><span>Trempage <small>1 heure</small></span><input type="checkbox" id="chkTrempage"><i class="switch"></i></label>
+          <label class="interrupteur" id="lblMaintien"><span>Maintien au chaud <small>4 heures</small></span><input type="checkbox" id="chkMaintien"><i class="switch"></i></label>
+        </div></div>
+        <div class="actions"><button class="btn-start" id="btnStart">Démarrer le cycle <span aria-hidden="true">→</span></button><button class="btn-annuler" id="btnAnnuler">Annuler</button></div>
+      </section>
+      <section class="panel chart-panel" aria-labelledby="chartTitle">
+        <div class="panel-head"><div><p class="eyebrow">Suivi thermique</p><h2 id="chartTitle">Courbes de cuisson</h2></div><span class="unit">°C</span></div>
+        <canvas id="graphe" role="img" aria-label="Courbes de température des trois modes et mesure en direct"></canvas>
+        <div class="legende"><span><i class="rapid"></i>Rapide</span><span><i class="normal"></i>Normal</span><span><i class="slow"></i>Lent</span><span><i class="measured"></i>Mesurée</span><span><i class="target"></i>Consigne</span></div>
+      </section>
+      <section class="panel activity-panel" aria-labelledby="activityTitle">
+        <div class="panel-head"><div><p class="eyebrow">Historique</p><h2 id="activityTitle">Journal du cycle</h2></div><span class="unit">Événements</span></div>
+        <ol id="journal" class="journal" aria-live="polite"></ol>
+      </section>
+    </div>
+    <footer>Road Runner <span>·</span> Cuiseur de riz</footer>
+  </main>
+  <script src="three.min.js"></script><script src="profils.js"></script><script src="simulateur.js"></script>
+  <script src="hal.js"></script><script src="controleur.js"></script><script src="signaux.js"></script><script src="scenarios.js"></script><script src="graphique.js"></script><script src="cooker3d.js"></script><script src="app.js"></script>
+</body>
+</html>

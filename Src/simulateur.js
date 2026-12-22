@@ -8,10 +8,10 @@ class Simulateur {
     this.alimentation = { tension, frequence };
     this.ambiante = 25;      // °C
     this.puissance = 250;    // W
-    this.capacite = 450;     // J/°C (marmite + riz + eau) : réglé pour que 250 W suffise à suivre la figure 1
-    this.pertes = 0.9;       // W/°C
+    this.capacite = 450;     
+    this.pertes = 0.9;     
     this.temperature = this.ambiante;
-    this.chauffage = false;          // relais de l'élément chauffant
+    this.chauffage = false;          
     this.marmitePresente = true;     // capteur sous la marmite
     this.etatCapteur = 'normal';     // 'normal' | 'defectueux' | 'hors-plage'
   }
@@ -21,7 +21,6 @@ class Simulateur {
     this.temperature += ((p - this.pertes * (this.temperature - this.ambiante)) / this.capacite) * dt;
   }
 
-  // Ce que le logiciel voit : null si le capteur est défectueux
   lireTemperature() {
     if (this.etatCapteur === 'defectueux') return null;
     if (this.etatCapteur === 'hors-plage') return -50;

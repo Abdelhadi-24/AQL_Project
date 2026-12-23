@@ -1,5 +1,7 @@
 # Projet AQL – Logiciel de cuiseur à riz intelligent
 
+**Application en ligne :** [Accéder au cuiseur à riz intelligent](https://cuiseur-de-riz.vercel.app/)
+
 Logiciel embarqué pour un cuiseur à riz intelligent, développé par l’équipe **Road Runner** pour le client **FFE (Food For Everyone)**.
 
 Le projet suit le guide **ISO/CEI TR 29110-5-1-2** (Profil de base pour les très petites entités), qui comprend deux processus :

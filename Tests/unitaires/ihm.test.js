@@ -58,11 +58,11 @@ describe('IHM : commandes (EF-01, EF-02, EF-03)', () => {
     assert.equal(h.el('etat').textContent, 'ATTENTE');
     assert.equal(h.el('info').textContent, 'Marmite absente ou mal placée : démarrage refusé');
   });
-  test('démarrer en mode normal : cuisson, « En opération », temps 00:21:24', () => {
+  test('démarrer en mode normal : cuisson, « En opération », temps 00:18:48', () => {
     const h = creerIhm();
     demarrerCycle(h);
     assert.equal(h.el('etat').textContent, 'CUISSON');
-    assert.equal(h.el('temps').textContent, '00:21:24');
+    assert.equal(h.el('temps').textContent, '00:18:48');
     assert.equal(h.el('operationText').textContent, 'En opération');
   });
   test('pendant un cycle : modes, options et démarrer désactivés, annuler disponible', () => {
@@ -74,12 +74,12 @@ describe('IHM : commandes (EF-01, EF-02, EF-03)', () => {
     assert.equal(h.el('chkMaintien').disabled, true);
     assert.equal(h.el('btnAnnuler').disabled, false);
   });
-  test('avec trempage : état « trempage », temps 01:21:24 (EF-04)', () => {
+  test('avec trempage : état « trempage », temps 01:18:48 (EF-04)', () => {
     const h = creerIhm();
     h.el('chkTrempage').checked = true; h.el('chkTrempage').changer();
     demarrerCycle(h);
     assert.equal(h.el('etat').textContent, 'TREMPAGE');
-    assert.equal(h.el('temps').textContent, '01:21:24');
+    assert.equal(h.el('temps').textContent, '01:18:48');
   });
   test('annuler ramène à « attente » (EF-03)', () => {
     const h = creerIhm();

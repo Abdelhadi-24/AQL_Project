@@ -13,6 +13,7 @@ const Cuiseur3D = (() => {
     return illustration();
   }
 
+  // ----- Rendu, scène, caméra -----
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -32,14 +33,15 @@ const Cuiseur3D = (() => {
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
   const cible = new THREE.Vector3(0, 3.7, 0);
 
+  // Angles « voulus » (cibles) et angles réels (lissés) -> mouvement fluide
   const VUES = {
     trois_quarts: { theta: 0.55, phi: 1.2, dist: 17 },
     face:         { theta: 0,    phi: 1.35, dist: 15 },
     dessus:       { theta: 0.3,  phi: 0.45, dist: 15 },
     arriere:      { theta: Math.PI + 0.4, phi: 1.2, dist: 16 }
   };
-  const vo = Object.assign({}, VUES.trois_quarts);                 
-  const vr = Object.assign({}, VUES.trois_quarts);               
+  const vo = Object.assign({}, VUES.trois_quarts);                 // valeurs voulues
+  const vr = Object.assign({}, VUES.trois_quarts);                 // valeurs réelles
   let rotationAuto = false, dernierContact = -1e9;
 
   function placerCamera() {
@@ -61,6 +63,7 @@ const Cuiseur3D = (() => {
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(redimensionner).observe(conteneur);
   redimensionner();
 
+  // ----- Souris / doigt : rotation, zoom (molette ou pincement) -----
   const el = renderer.domElement;
   const pointeurs = new Map();
   let pincement = 0;
@@ -95,6 +98,7 @@ const Cuiseur3D = (() => {
     vo.dist = Math.max(9, Math.min(26, vo.dist + e.deltaY * 0.01));
   }, { passive: false });
 
+  // ----- Lumières -----
   scene.add(new THREE.HemisphereLight(0xffffff, 0x445566, 0.75));
   const soleil = new THREE.DirectionalLight(0xffffff, 1.0);
   soleil.position.set(6, 12, 8);
@@ -128,10 +132,12 @@ const Cuiseur3D = (() => {
   const lathe = (pts, m) => new THREE.Mesh(new THREE.LatheGeometry(pts, 72), m);
   const mat = (couleur, rugosite, metal) =>
     new THREE.MeshStandardMaterial({ color: couleur, roughness: rugosite, metalness: metal || 0, side: THREE.DoubleSide });
+  // Lisse une suite de points [x,y] (spline) pour éviter l'aspect « facettes »
   const spline = (pts, n) => new THREE.SplineCurve(pts.map(([x, y]) => V(x, y))).getPoints(n);
   const lisser = (a, b, vitesse, dt) => a + (b - a) * (1 - Math.exp(-vitesse * dt));
-  const ecrans = [];   
+  const ecrans = [];   // textures canvas à mettre à jour
 
+  // ----- Corps du cuiseur -----
   const matCorps = mat(0xf4f1ea, 0.3, 0.05);
   const matPlastique = mat(0x30353d, 0.55);
   scene.add(lathe([
@@ -139,26 +145,31 @@ const Cuiseur3D = (() => {
     ...spline([[2.3, 0], [2.6, 0.2], [2.8, 1.0], [2.75, 2.2], [2.55, 2.9], [2.4, 3.0]], 40),
     V(2.2, 3.0), V(2.2, 2.9), V(2.1, 1.0), V(0, 1.0)
   ], matCorps));
+  // Jupe sombre en bas + pieds
   scene.add(lathe([V(2.31, 0.0), V(2.62, 0.2), V(2.7, 0.52)], matPlastique));
   [0.8, 2.4, 4.0, 5.5].forEach((a) => {
     const pied = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 0.12, 16), mat(0x15181c, 0.9));
     pied.position.set(Math.cos(a) * 2.05, 0.06, Math.sin(a) * 2.05);
     scene.add(pied);
   });
+  // Bande verte (accent)
   const bande = new THREE.Mesh(new THREE.TorusGeometry(2.79, 0.06, 12, 72), mat(0x2f9e6e, 0.35));
   bande.rotation.x = Math.PI / 2;
   bande.position.y = 1.02;
   scene.add(bande);
+  // Poignées latérales
   [-1, 1].forEach((s) => {
     const poignee = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.28, 0.7), matPlastique);
     poignee.position.set(s * 2.95, 2.15, 0);
     scene.add(poignee);
   });
 
+  // ----- Panneau avant : écran + LED + boutons décoratifs -----
   const panneau = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.98, 0.3), mat(0x1a1f26, 0.4));
   panneau.position.set(0, 1.7, 2.7);
   scene.add(panneau);
 
+  // Écran LCD dessiné dans un canvas
   const cvEcran = document.createElement('canvas');
   cvEcran.width = 640; cvEcran.height = 200;
   const gEcran = cvEcran.getContext('2d');
@@ -181,6 +192,7 @@ const Cuiseur3D = (() => {
     scene.add(b);
   });
 
+  // ----- Plaque signalétique à l'arrière (tension / fréquence) -----
   const cvPlaque = document.createElement('canvas');
   cvPlaque.width = 640; cvPlaque.height = 160;
   const texPlaque = new THREE.CanvasTexture(cvPlaque);
@@ -203,6 +215,7 @@ const Cuiseur3D = (() => {
   }
   dessinerPlaque('110 V ~ 60 Hz');
 
+  // ----- Cordon d'alimentation + fiche -----
   const cordonCourbe = new THREE.CatmullRomCurve3([
     new THREE.Vector3(0, 0.55, -2.65), new THREE.Vector3(0, 0.4, -3.3), new THREE.Vector3(1.0, 0.12, -4.1),
     new THREE.Vector3(2.6, 0.08, -4.2), new THREE.Vector3(4.2, 0.08, -3.4), new THREE.Vector3(5.2, 0.08, -3.0)
@@ -213,14 +226,17 @@ const Cuiseur3D = (() => {
   fiche.rotation.y = 0.6;
   scene.add(fiche);
 
+  // ----- Plaque chauffante -----
   const matPlaque = new THREE.MeshStandardMaterial({ color: 0x2a3038, roughness: 0.5, metalness: 0.6, emissive: 0x000000 });
   const plaque = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 0.08, 48), matPlaque);
   plaque.position.y = 1.04;
   scene.add(plaque);
+  // Capteur de température/présence au centre de la plaque
   const capteur = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.14, 20), mat(0x9aa6b2, 0.3, 0.8));
   capteur.position.y = 1.1;
   scene.add(capteur);
 
+  // ----- Marmite (avec riz et eau) -----
   const matMarmite = mat(0xb9c2cc, 0.3, 0.55);
   const marmite = new THREE.Group();
   marmite.add(lathe([
@@ -229,6 +245,7 @@ const Cuiseur3D = (() => {
     V(2.3, 2.1), V(2.3, 2.18), V(1.95, 2.18), V(1.95, 0.5), V(1.5, 0.3), V(0, 0.3)
   ], matMarmite));
 
+  // Texture de grains de riz
   const cvRiz = document.createElement('canvas');
   cvRiz.width = cvRiz.height = 256;
   const gr = cvRiz.getContext('2d');
@@ -245,7 +262,7 @@ const Cuiseur3D = (() => {
   const texRiz = new THREE.CanvasTexture(cvRiz);
   texRiz.encoding = THREE.sRGBEncoding;
   const geoRiz = new THREE.SphereGeometry(1.9, 48, 24, 0, Math.PI * 2, 0, Math.PI / 2);
-  { 
+  { // projection « vue du dessus » de la texture
     const pos = geoRiz.attributes.position, uv = geoRiz.attributes.uv;
     for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i) / 3.8 + 0.5, pos.getZ(i) / 3.8 + 0.5);
   }
@@ -261,6 +278,7 @@ const Cuiseur3D = (() => {
   marmite.position.y = 0.85;
   scene.add(marmite);
 
+  // ----- Couvercle (charnière à l'arrière) -----
   const couvercle = new THREE.Group();
   couvercle.position.set(0, 3.02, -2.55);
   const profilDome = [];
@@ -287,6 +305,7 @@ const Cuiseur3D = (() => {
     if (o.isMesh && o !== sol && o !== comptoir && o !== ecran3d && o !== plaqueSign && o !== eau) { o.castShadow = true; o.receiveShadow = true; }
   });
 
+  // ----- Vapeur -----
   const c = document.createElement('canvas');
   c.width = c.height = 64;
   const g = c.getContext('2d');
@@ -305,6 +324,7 @@ const Cuiseur3D = (() => {
     bouffees.push(s);
   }
 
+  // ----- Écran LCD : dessin -----
   let dernierEcran = '';
   function dessinerEcran(e, maintenant) {
     const clignote = e.erreur && Math.floor(maintenant / 500) % 2 === 0;
@@ -339,6 +359,7 @@ const Cuiseur3D = (() => {
     texEcran.needsUpdate = true;
   }
 
+  // ----- État reçu depuis app.js -----
   let etat = {
     etat: 'attente', enOperation: false, chauffage: false, temperature: 25, marmite: 'ok', vapeur: false,
     coupure: false, rizTrempe: 0, rizCuisson: 0, erreur: false, etatTexte: 'ATTENTE', tempsTexte: '--:--:--', infoTexte: '',
@@ -355,6 +376,7 @@ const Cuiseur3D = (() => {
     const dt = Math.min((now - dernier) / 1000, 0.1);
     dernier = now;
 
+    // Caméra : rotation lente tant que personne n'y touche, puis lissage vers la vue voulue
     if (rotationAuto && now - dernierContact > 4000) vo.theta += dt * 0.12;
     vr.theta = lisser(vr.theta, vo.theta, 8, dt);
     vr.phi = lisser(vr.phi, vo.phi, 8, dt);
@@ -362,10 +384,12 @@ const Cuiseur3D = (() => {
 
     const absente = etat.marmite === 'absente', inclinee = etat.marmite === 'inclinee';
 
+    // Couvercle : ouvert en attente ou si la marmite n'est pas bien en place
     const ouvertCible = (etat.etat === 'attente' || absente || inclinee) ? 1 : 0;
     ouverture = lisser(ouverture, ouvertCible, 6, dt);
     couvercle.rotation.x = -ouverture * 1.9;
 
+    // Marmite : se soulève si absente (couvercle ouvert), se penche si mal placée
     levee = lisser(levee, absente ? 1 : 0, 4, dt);
     inclinaison = lisser(inclinaison, inclinee ? 1 : 0, 6, dt);
     const porte = Math.max(0, (ouverture - 0.7) / 0.3);
@@ -373,6 +397,7 @@ const Cuiseur3D = (() => {
     marmite.position.x = inclinaison * 0.55;
     marmite.rotation.z = -inclinaison * 0.22;
 
+    // Chauffage : plaque rouge + lumière + marmite qui rougit
     const chauffe = etat.chauffage && etat.marmite === 'ok' && !etat.coupure;
     chauffeLisse = lisser(chauffeLisse, chauffe ? 1 : 0, 5, dt);
     matPlaque.emissive.setRGB(chauffeLisse * 1.0, chauffeLisse * 0.3, 0);
@@ -381,6 +406,7 @@ const Cuiseur3D = (() => {
     chaleurLisse = lisser(chaleurLisse, chaleur, 3, dt);
     matMarmite.emissive.setRGB(chaleurLisse * 0.45, chaleurLisse * 0.12, 0);
 
+    // Riz : gris-translucide -> blanc cuit ; l'eau est absorbée pendant la cuisson
     const f = Math.max(0.3 * etat.rizTrempe, etat.rizCuisson);
     fCuit = lisser(fCuit, f, 4, dt);
     matRiz.color.copy(cruCol).lerp(cuitCol, fCuit);
@@ -388,15 +414,18 @@ const Cuiseur3D = (() => {
     matEau.opacity = 0.55 * Math.max(0, 1 - etat.rizCuisson / 0.7);
     eau.visible = matEau.opacity > 0.01;
 
+    // LED
     let rgb = [0.15, 0.1, 0];
     if (etat.coupure) rgb = [0, 0, 0];
     else if (etat.erreur) rgb = (Math.floor(now / 350) % 2) ? [1, 0.1, 0.1] : [0.1, 0, 0];
     else if (etat.enOperation) rgb = [0.1, 1, 0.4];
     matLed.emissive.setRGB(rgb[0], rgb[1], rgb[2]);
 
+    // Écrans
     dessinerEcran(etat, now);
     if (etat.alim !== alimAffichee) { alimAffichee = etat.alim; dessinerPlaque(etat.alim); }
 
+    // Vapeur
     const ferme = ouverture < 0.5;
     bouffees.forEach((s) => {
       const d = s.userData;

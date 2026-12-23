@@ -73,7 +73,7 @@ describe('Cycle : démarrage (EF-02)', () => {
     const { c } = cuiseurNeuf(L, { mode: 'normal' });
     assert.equal(c.demarrer(), true);
     assert.equal(c.etat, 'cuisson');
-    assert.equal(c.lireEtat().restantAffiche, 1284);
+    assert.equal(c.lireEtat().restantAffiche, 1128);
     assert.equal(c.lireEtat().enOperation, true);
   });
   test('avec trempage : état « trempage », temps affiché = 1 h + durée de la cuisson', () => {
@@ -81,7 +81,7 @@ describe('Cycle : démarrage (EF-02)', () => {
     c.activerTrempage(true);
     assert.equal(c.demarrer(), true);
     assert.equal(c.etat, 'trempage');
-    assert.equal(c.lireEtat().restantAffiche, 3600 + 1284);
+    assert.equal(c.lireEtat().restantAffiche, 3600 + 1128);
   });
   test('refusé sans mode : message, état « attente », mémoire non modifiée', () => {
     const { c, nvm } = cuiseurNeuf(L);
@@ -165,7 +165,7 @@ describe('Cycle : minuteries et fin de cuisson (EF-04, EF-05, EF-06, EF-07)', ()
     c.activerTrempage(true); c.demarrer();
     avancerControleur(c, 3599); assert.equal(c.etat, 'trempage');
     avancerControleur(c, 1); assert.equal(c.etat, 'cuisson');
-    assert.equal(c.lireEtat().restantAffiche, 1284);
+    assert.equal(c.lireEtat().restantAffiche, 1128);
   });
   test('pendant le trempage, le chauffage reste coupé', () => {
     const { c, sim } = cuiseurNeuf(L, { mode: 'normal' });
@@ -174,7 +174,7 @@ describe('Cycle : minuteries et fin de cuisson (EF-04, EF-05, EF-06, EF-07)', ()
     assert.equal(sim.chauffage, false);
     assert.equal(c.consigne, null);
   });
-  for (const [mode, duree] of [['rapide', 852], ['normal', 1284], ['lent', 1128]])
+  for (const [mode, duree] of [['rapide', 852], ['normal', 1128], ['lent', 1284]])
     test(`sans maintien, la cuisson ${mode} s'arrête seule après ${duree} s : signal de fin, attente`, () => {
       const { c, sim, nvm } = cuiseurNeuf(L, { mode });
       c.demarrer();

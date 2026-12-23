@@ -12,8 +12,8 @@ describe('Thermique : consigne', () => {
     c.activerTrempage(true); c.demarrer(); c.tick(60);
     assert.equal(c.consigne, null);
   });
-  test('en cuisson, la consigne suit la courbe du mode (normal : 58 °C à 5 min)', () => {
-    const { c } = cuiseurNeuf(L, { mode: 'normal' });
+  test('en cuisson, la consigne suit la courbe du mode (lent : 58 °C à 5 min)', () => {
+    const { c } = cuiseurNeuf(L, { mode: 'lent' });
     c.demarrer();
     avancerControleur(c, 301);          
     proche(c.consigne, 58);
@@ -94,7 +94,7 @@ describe('Thermique : suivi des courbes avec le matériel simulé (ENF-01.4, ENF
     });
   }
   test('points clés (CT-09) : écart d\'au plus 5 °C aux points de la figure 1', () => {
-    const points = { rapide: [2.2, 10.1], normal: [5, 10.1, 14.2], lent: [7.4, 14] };
+    const points = { rapide: [2.2, 10.1], normal: [7.4, 14], lent: [5, 10.1, 14.2] };
     for (const [mode, minutes] of Object.entries(points)) {
       const o = cuiseurNeuf(L, { mode }); o.c.demarrer();
       let s = 0;

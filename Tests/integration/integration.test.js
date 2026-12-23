@@ -35,17 +35,17 @@ describe('Tests d\'intégration du logiciel assemblé', () => {
     const h = creerIhm(); vitesse(h, 60); choisir(h, 'normal');
     assert.deepEqual([etat(h), h.el('operationText').textContent, h.el('temps').textContent], ['ATTENTE', 'Au repos', '--:--:--']);
     demarrer(h);
-    assert.deepEqual([etat(h), h.el('operationText').textContent, h.el('temps').textContent], ['CUISSON', 'En opération', '00:21:24']);
-    assert.equal(chauffeAuMoinsUneFois(h, 20), true);                       // 120 s de cuisson
+    assert.deepEqual([etat(h), h.el('operationText').textContent, h.el('temps').textContent], ['CUISSON', 'En opération', '00:18:48']);
+    assert.equal(chauffeAuMoinsUneFois(h, 70), true);                       // 420 s de cuisson
     assert.ok(sim(h).temperature > 25); assert.ok(Math.abs(sim(h).temperature - ctl(h).consigne) <= 5);
   });
   test('CT-03 Démarrage avec trempage', () => {
     const h = creerIhm(); vitesse(h, 600); choisir(h, 'normal'); option(h, 'chkTrempage', true); demarrer(h);
-    assert.deepEqual([etat(h), h.el('temps').textContent], ['TREMPAGE', '01:21:24']);
+    assert.deepEqual([etat(h), h.el('temps').textContent], ['TREMPAGE', '01:18:48']);
     avancer(h, 600, 600); assert.equal(sim(h).chauffage, false); assert.ok(sim(h).temperature < 26);
     avancer(h, 3000, 600);
-    assert.deepEqual([etat(h), h.el('temps').textContent], ['CUISSON', '00:21:24']);
-    vitesse(h, 60); assert.equal(chauffeAuMoinsUneFois(h, 20), true);
+    assert.deepEqual([etat(h), h.el('temps').textContent], ['CUISSON', '00:18:48']);
+    vitesse(h, 60); assert.equal(chauffeAuMoinsUneFois(h, 70), true);
   });
   test('CT-04 Démarrage refusé : marmite retirée ou mal placée', () => {
     const h = creerIhm(); choisir(h, 'normal');
@@ -85,8 +85,8 @@ describe('Tests d\'intégration du logiciel assemblé', () => {
     avancer(h, 14400, 600); assert.deepEqual([etat(h), sim(h).chauffage], ['ATTENTE', false]);
   });
   test('CT-09 Suivi des courbes de cuisson', () => {
-    const points = { rapide: [132, 606], normal: [300, 606, 852], lent: [444, 840] };
-    const durees = { rapide: 852, normal: 1284, lent: 1128 };
+    const points = { rapide: [132, 606], normal: [444, 840], lent: [300, 606, 852] };
+    const durees = { rapide: 852, normal: 1128, lent: 1284 };
     for (const [m, secs] of Object.entries(points)) {
       const h = creerIhm(); vitesse(h, 60); choisir(h, m); demarrer(h); let t = 0;
       for (const s of secs) { avancer(h, s - t, 60); t = s; assert.ok(Math.abs(sim(h).temperature - ctl(h).consigne) <= 5, `${m} à ${s} s`); }

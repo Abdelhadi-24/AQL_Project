@@ -12,10 +12,10 @@ describe('Profils de cuisson', () => {
     assert.equal(P.PROFILS.normal.nom, 'Normal');
     assert.equal(P.PROFILS.lent.nom, 'Lent');
   });
-  test('durées de cuisson : rapide 852 s, normal 1284 s, lent 1128 s', () => {
+  test('durées de cuisson : rapide 852 s, normal 1128 s, lent 1284 s', () => {
     assert.equal(P.PROFILS.rapide.duree, 852);
-    assert.equal(P.PROFILS.normal.duree, 1284);
-    assert.equal(P.PROFILS.lent.duree, 1128);
+    assert.equal(P.PROFILS.normal.duree, 1128);
+    assert.equal(P.PROFILS.lent.duree, 1284);
   });
   for (const mode of ['rapide', 'normal', 'lent']) {
     test(`le profil ${mode} part de 0 s à 25 °C`, () => {
@@ -37,32 +37,32 @@ describe('Profils de cuisson', () => {
     proche(P.consigneProfil(P.PROFILS.rapide, 2.2 * 60), 78);
     proche(P.consigneProfil(P.PROFILS.rapide, 10.1 * 60), 110);
   });
-  test('points clés du profil normal (figure 1)', () => {
-    proche(P.consigneProfil(P.PROFILS.normal, 5 * 60), 58);
-    proche(P.consigneProfil(P.PROFILS.normal, 10.1 * 60), 87);
-    proche(P.consigneProfil(P.PROFILS.normal, 14.2 * 60), 115);
-  });
   test('points clés du profil lent (figure 1)', () => {
-    proche(P.consigneProfil(P.PROFILS.lent, 7.4 * 60), 40);
-    proche(P.consigneProfil(P.PROFILS.lent, 14 * 60), 105);
+    proche(P.consigneProfil(P.PROFILS.lent, 5 * 60), 58);
+    proche(P.consigneProfil(P.PROFILS.lent, 10.1 * 60), 87);
+    proche(P.consigneProfil(P.PROFILS.lent, 14.2 * 60), 115);
+  });
+  test('points clés du profil normal (figure 1)', () => {
+    proche(P.consigneProfil(P.PROFILS.normal, 7.4 * 60), 40);
+    proche(P.consigneProfil(P.PROFILS.normal, 14 * 60), 105);
   });
 });
 
 describe('Consigne du profil (interpolation linéaire)', () => {
   test('au temps 0, la consigne est la température de départ', () => {
-    proche(P.consigneProfil(P.PROFILS.normal, 0), 25);
+    proche(P.consigneProfil(P.PROFILS.lent, 0), 25);
   });
   test('avant le temps 0, la consigne reste la température de départ', () => {
-    proche(P.consigneProfil(P.PROFILS.normal, -10), 25);
+    proche(P.consigneProfil(P.PROFILS.lent, -10), 25);
   });
   test('interpolation à mi-chemin d\'un segment montant (rapide, 27 s)', () => {
     proche(P.consigneProfil(P.PROFILS.rapide, 27), 25 + 31 * (27 / 54));
   });
-  test('interpolation dans un segment presque plat (lent, 3,55 min)', () => {
-    proche(P.consigneProfil(P.PROFILS.lent, 3.55 * 60), 25 + 3 * ((3.55 - 2) / (5.1 - 2)));
+  test('interpolation dans un segment presque plat (normal, 3,55 min)', () => {
+    proche(P.consigneProfil(P.PROFILS.normal, 3.55 * 60), 25 + 3 * ((3.55 - 2) / (5.1 - 2)));
   });
-  test('interpolation dans un segment descendant (normal, 20 min)', () => {
-    proche(P.consigneProfil(P.PROFILS.normal, 20 * 60), 87 + (80 - 87) * ((20 - 19.4) / (21.4 - 19.4)));
+  test('interpolation dans un segment descendant (lent, 20 min)', () => {
+    proche(P.consigneProfil(P.PROFILS.lent, 20 * 60), 87 + (80 - 87) * ((20 - 19.4) / (21.4 - 19.4)));
   });
   test('après la durée, la consigne reste celle du dernier point', () => {
     proche(P.consigneProfil(P.PROFILS.rapide, 5000), 85);

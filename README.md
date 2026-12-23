@@ -48,10 +48,12 @@ AQL_Project/
 │   │   └── revues-specs/
 │   ├── conception-du-logiciel/        # Conception du logiciel
 │   │   └── versions-anterieures/      # Versions précédentes de la conception du logiciel
+│   │   └── revues-con/
 │   ├── enregistrement-de-tracabilite/ # Matrice de traçabilité
 │   │   └── versions-anterieures/      # Versions précédentes de la matrice de traçabilité
 │   ├── cas-et-procedures-de-test/     # Cas et procédures de test
 │   │   └── versions-anterieures/      # Versions précédentes des cas et procédures de test
+│   │   └── revues-cas/
 │   ├── rapport-de-test/               # Rapport de test
 │   ├── documentation-utilisateur/     # Documentation utilisateur
 │   │   └── versions-anterieures/      # Versions précédentes de la documentation utilisateur
@@ -66,6 +68,7 @@ AQL_Project/
 │
 └── Tests/
     ├── unitaires/                     # Tests unitaires
+	│	└── revues-cas/
     └── integration/                   # Tests d'intégration exécutables
 ```
 

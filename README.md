@@ -68,7 +68,7 @@ AQL_Project/
 │
 └── Tests/
     ├── unitaires/                     # Tests unitaires
-	│	└── revues-cas/
+│	└── revues-cas/
     └── integration/                   # Tests d'intégration exécutables
 ```
 
